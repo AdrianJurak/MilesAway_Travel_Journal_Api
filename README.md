@@ -101,7 +101,7 @@ Docelowa architektura systemu:
 ```mermaid
 flowchart TD
     Mobile["Aplikacja Flutter"]
-    Browser["Przeglądarka administratora"]
+    Browser["Panel admina"]
 
     subgraph Backend["Backend Laravel"]
         API["REST API"]
