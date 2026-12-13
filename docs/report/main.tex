@@ -1,0 +1,101 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+
+\renewcommand{\contentsname}{Spis treści}
+
+\newcommand{\plan}[1]{
+    \par\noindent\textit{Do uzupełnienia. #1}\par
+}
+
+\title{
+    MilesAway\\[4pt]
+    \large Osobisty dziennik podróży\\
+    Projekt zespołowy 2026/2027
+}
+
+\author{
+    Amadeusz Żyła
+    \and Adrian Jurak
+    \and Kyril Ryab
+}
+
+\date{Wersja robocza PR-7}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+\section{Cel i zakres projektu}
+
+MilesAway ma umożliwić zapisywanie odbytych podróży,
+przeglądanie tras na mapie i analizę statystyk.
+
+\plan{
+    Opisać reguły liczenia miejsc, odcinków i dystansu.
+}
+
+\section{Architektura systemu}
+
+Aplikacja Flutter i backend Laravel mają osobne repozytoria.
+Środowisko lokalne API korzysta z Laravel Sail i PostgreSQL 18.
+
+\plan{
+    Dodać diagram przepływu danych i model bazy.
+}
+
+\section{Stan implementacji}
+
+\subsection{Backend}
+
+Trasa \texttt{GET /api/v1/health} zwraca status i bieżący czas
+serwera w polu \texttt{timestamp}.
+
+Swagger UI jest dostępny pod \texttt{/docs}.
+Kontrakt OpenAPI obejmuje też planowane operacje.
+
+\subsection{Aplikacja mobilna}
+
+Zaimplementowano motyw i nawigację między pięcioma ekranami.
+
+Połączenie z API oraz zapis podróży pozostają do weryfikacji
+po wdrożeniu klienta HTTP.
+
+\section{Wdrożenie na VPS (planowany rozdział)}
+
+\plan{
+    Opisać konfigurację usług, HTTPS, wdrożenie,
+    kopie zapasowe i wynik próby odtworzenia danych.
+    Pominąć sekrety.
+}
+
+\section{Panel Filament (planowany rozdział)}
+
+\plan{
+    Opisać uprawnienia, blokowanie i odblokowanie kont
+    oraz test braku dostępu do prywatnych podróży.
+}
+
+\section{Testy i odbiór}
+
+\plan{
+    Podać obie rewizje Git, środowisko, urządzenie i wyniki
+    kontroli CI. Osobno zapisać wynik testu API
+    i uruchomienia Fluttera przez drugą osobę.
+}
+
+\section{Podział pracy i wnioski}
+
+\plan{
+    Powiązać wkład autorów ze zgłoszeniami
+    i pull requestami.
+    Wymienić ograniczenia i kolejne etapy.
+}
+
+\end{document}
