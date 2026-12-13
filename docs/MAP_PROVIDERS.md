@@ -41,7 +41,7 @@ Odrębna próba objęła odwrotne geokodowanie, granice i renderowanie. Wyniki d
 | Granice Włoch | Punkty na Sycylii (37,5° N, 14° E) i Sardynii (40° N, 9° E) należały do geometrii Włoch. Punkt na morzu (38,5° N, 12° E) znajdował się poza nią. |
 | Renderowanie | Na kafelek OSM nałożono linię drogową i obrys Sycylii. W widoku całego kraju zachowano obie wyspy. |
 
-![Wynik próby granic Włoch, Sycylii i Sardynii oraz geometria trasy z Palermo](./palermo.png)
+![Wynik próby granic Włoch, Sycylii i Sardynii oraz geometria trasy z Palermo](./wlochy.png)
 
 *Rys. 2. Wynik próby geometrii. Po lewej granice Natural Earth, po prawej powiększony przebieg OSRM. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Popraw mapę](https://www.openstreetmap.org/fixthemap).*
 
