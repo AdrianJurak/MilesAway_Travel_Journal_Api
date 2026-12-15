@@ -1,0 +1,68 @@
+name: LaTeX Report
+
+on:
+  push:
+    branches:
+      - main
+      - "docs/**"
+    paths:
+      - "docs/report/**"
+      - ".github/workflows/report.yml"
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/report/**"
+      - ".github/workflows/report.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-report:
+    name: Build LaTeX report
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LaTeX dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-fonts-recommended \
+            texlive-lang-polish \
+            lmodern \
+            latexmk
+
+      - name: Compile report
+        working-directory: docs/report
+        run: |
+          latexmk \
+            -pdf \
+            -interaction=nonstopmode \
+            -halt-on-error \
+            -file-line-error \
+            main.tex
+
+      - name: Verify generated PDF
+        working-directory: docs/report
+        run: |
+          test -s main.pdf
+          cp main.pdf MilesAway-Sprawozdanie.pdf
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MilesAway-Sprawozdanie-${{ github.sha }}
+          path: docs/report/MilesAway-Sprawozdanie.pdf
+          if-no-files-found: error
+          retention-days: 30
